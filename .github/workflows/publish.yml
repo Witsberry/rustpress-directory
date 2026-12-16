@@ -1,0 +1,86 @@
+# Builds the list from entries/ (each package's newest release, checked as a site would),
+# signs it and publishes it on the `index` branch. Hourly, and after every merge.
+#
+# Two jobs: `build` downloads and unpacks publishers' releases with no secrets and a read-only
+# token; `publish` (environment `directory`, which holds the signing key) only signs that list
+# and pushes it. Protect the `index` branch so only this workflow pushes to it.
+name: Publish list
+on:
+  push:
+    branches: [main]
+    paths: ["entries/**"]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install RustPress
+        run: |
+          gh release download --repo Witsberry/RustPress --pattern 'rustpress-*-linux-x64.tar.gz' --output rp.tgz
+          tar -xzf rp.tgz --wildcards --strip-components=1 '*/rp' && sudo mv rp /usr/local/bin/rp
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          # The previous list guards against older or swapped releases: once it exists, failing
+          # to read it stops the run instead of building without those checks.
+          if git ls-remote --exit-code --heads origin index >/dev/null; then
+            git fetch --depth=1 origin index
+            git show FETCH_HEAD:index.json > previous.json
+            # Listing screenshots and READMEs of packages kept from the previous list.
+            git archive FETCH_HEAD assets 2>/dev/null | tar -x || true
+          else
+            echo '{}' > previous.json
+          fi
+          mkdir -p assets
+          rp directory build entries index.json --previous previous.json --assets .
+          cp previous.json previous-index.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: list
+          path: |
+            index.json
+            previous-index.json
+            assets/
+          retention-days: 1
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: directory
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: list
+      - name: Install RustPress
+        run: |
+          gh release download --repo Witsberry/RustPress --pattern 'rustpress-*-linux-x64.tar.gz' --output rp.tgz
+          tar -xzf rp.tgz --wildcards --strip-components=1 '*/rp' && sudo mv rp /usr/local/bin/rp
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Sign and publish
+        env:
+          KEY: ${{ secrets.DIRECTORY_SIGNING_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if jq -S 'del(.generated)' previous-index.json > a && jq -S 'del(.generated)' index.json > b && cmp -s a b; then
+            echo "No change."; exit 0
+          fi
+          umask 077; printf '%s' "$KEY" | base64 -d > key.pk8
+          rp directory sign key.pk8 index.json
+          rm -f key.pk8
+          mkdir out && mv index.json index.json.sig out/ && if [ -d assets ]; then mv assets out/; fi
+          cd out && git init -q -b index && git add . \
+            && git -c user.name=rustpress-directory -c user.email=directory@users.noreply.github.com commit -qm "List $(date -u +%FT%TZ)" \
+            && git -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push -f "https://github.com/$GITHUB_REPOSITORY" index

@@ -1,0 +1,45 @@
+# Checks a pull request's entry files the way the published list is built. Runs the PR's
+# data only through `rp directory check` (no code from the PR runs) and has no secrets.
+name: Check entries
+on:
+  pull_request:
+    paths: ["entries/**"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install RustPress
+        run: |
+          gh release download --repo Witsberry/RustPress --pattern 'rustpress-*-linux-x64.tar.gz' --output rp.tgz
+          tar -xzf rp.tgz --wildcards --strip-components=1 '*/rp' && sudo mv rp /usr/local/bin/rp
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Check changed entries
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          AUTHOR_ASSOC: ${{ github.event.pull_request.author_association }}
+        run: |
+          base="origin/$GITHUB_BASE_REF"
+          mapfile -t files < <(git diff --name-only --diff-filter=AM "$base"...HEAD -- 'entries/**/*.json')
+          [ ${#files[@]} -eq 0 ] && { echo "No entry files changed."; exit 0; }
+          bad=0
+          for f in "${files[@]}"; do
+            # Trust levels are set by maintainers, not by the entry's own pull request.
+            trust=$(jq -r '.trust // "community"' "$f")
+            if [ "$trust" != "community" ] && [ "$AUTHOR_ASSOC" != "OWNER" ] && [ "$AUTHOR_ASSOC" != "MEMBER" ]; then
+              echo "BAD $f: only maintainers set \"trust\" (it is \"$trust\")"; bad=1
+            fi
+            # A new key for a listed package moves who can update it on every site: say so loudly.
+            if old=$(git show "$base:$f" 2>/dev/null); then
+              if [ "$(jq -r .key <<<"$old")" != "$(jq -r .key "$f")" ]; then
+                echo "::warning file=$f::The publisher key changes: sites that installed it won't take updates signed with the new key. Confirm with the publisher through their repository."
+              fi
+            fi
+          done
+          rp directory check "${files[@]}" || bad=1
+          exit $bad

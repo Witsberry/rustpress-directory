@@ -1,0 +1,40 @@
+# Copy to .github/workflows/release.yml in your plugin or theme repository.
+# Publishing a GitHub release (tag v1.2.0, matching the version in plugin.json or style.css)
+# builds <slug>.zip, signs it with your key and attaches it. The directory lists it within two hours.
+#
+# One-time setup:
+#   rp plugin keygen rp-signing-key.pk8          (keep this file safe; it proves updates are yours)
+#   base64 -w0 rp-signing-key.pk8 | gh secret set RP_SIGNING_KEY
+name: Release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+env:
+  SLUG: my-plugin   # your plugin or theme folder name, as in the directory entry
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ${{ env.SLUG }}
+      - name: Install RustPress
+        run: |
+          gh release download --repo Witsberry/RustPress --pattern 'rustpress-*-linux-x64.tar.gz' --output rp.tgz
+          tar -xzf rp.tgz --wildcards --strip-components=1 '*/rp' && sudo mv rp /usr/local/bin/rp
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Build, sign, attach
+        env:
+          KEY: ${{ secrets.RP_SIGNING_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          rm -rf "$SLUG/.git" "$SLUG/.github"
+          umask 077; printf '%s' "$KEY" | base64 -d > key.pk8
+          rp plugin sign key.pk8 "$SLUG"   # a plugin or a theme folder
+          rm -f key.pk8
+          zip -qr "$SLUG.zip" "$SLUG"
+          gh release upload "$TAG" "$SLUG.zip" --repo "$GITHUB_REPOSITORY" --clobber
