@@ -43,6 +43,12 @@ jobs:
             echo '{}' > previous.json
           fi
           mkdir -p assets
+          # The directory commands came in RustPress 0.1.33: until that release, nothing to build.
+          if ! rp directory 2>&1 | grep -q "rp directory build"; then
+            echo "::notice::The latest RustPress release has no directory commands yet; skipped."
+            echo '{}' > index.json
+            exit 0
+          fi
           rp directory build entries index.json --previous previous.json --assets .
           cp previous.json previous-index.json
       - uses: actions/upload-artifact@v4
