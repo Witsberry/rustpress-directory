@@ -46,7 +46,7 @@ jobs:
           # The directory commands came in RustPress 0.1.33: until that release, nothing to build.
           if ! rp directory 2>&1 | grep -q "rp directory build"; then
             echo "::notice::The latest RustPress release has no directory commands yet; skipped."
-            echo '{}' > index.json
+            cp previous.json index.json && cp previous.json previous-index.json
             exit 0
           fi
           rp directory build entries index.json --previous previous.json --assets .
