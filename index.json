@@ -1,0 +1,414 @@
+{
+  "format": "rustpress-directory-v1",
+  "generated": "2026-12-26T09:59:54.806729991+00:00",
+  "packages": [
+    {
+      "type": "plugin",
+      "slug": "bucket-media",
+      "name": "Bucket Media",
+      "version": "1.1.0",
+      "description": "Serves the media library from an S3-compatible bucket (Cloudflare R2, Amazon S3, Backblaze B2, Wasabi, DigitalOcean Spaces), keeping local copies.",
+      "author": "Takkufy",
+      "homepage": "https://github.com/mzrikaz/bucket-media",
+      "repo": "mzrikaz/bucket-media",
+      "download": "https://github.com/mzrikaz/bucket-media/releases/download/v1.1.0/bucket-media.zip",
+      "sha256": "15dbab1d679bd760d7c9bbbfd87b7153cc2cdf939422d31e9244ad3579cf16f6",
+      "size": 28582,
+      "key": "7NGE3/iIEHwFplcrQ01lsa9Gw5qJE5ojz0Ytg0ma8fE=",
+      "runtime": "js",
+      "permissions": [
+        "network",
+        "uploads",
+        "site",
+        "content:read",
+        "admin"
+      ],
+      "requires": [],
+      "requires_rustpress": "",
+      "license": "MIT License",
+      "tags": [],
+      "trust": "community",
+      "released": "2026-12-17T04:33:42Z",
+      "screenshot": "",
+      "screenshot_sha256": "",
+      "readme": "assets/953a4ab81e663c25962700119a22c0c2cc019729656ce6b4a4222dff08d27a0b.md",
+      "readme_sha256": "953a4ab81e663c25962700119a22c0c2cc019729656ce6b4a4222dff08d27a0b",
+      "icon": "",
+      "icon_sha256": "",
+      "gallery": [],
+      "downloads": 15,
+      "downloads_history": [
+        10,
+        11,
+        13,
+        14,
+        14,
+        15,
+        15,
+        15,
+        15
+      ],
+      "downloads_day": "2026-12-26",
+      "built_with": "0.1.40",
+      "withdrawn": "",
+      "withdrawn_note": ""
+    },
+    {
+      "type": "plugin",
+      "slug": "rp-shop",
+      "name": "RP Shop",
+      "version": "0.31.0",
+      "description": "A RustPress plugin for online stores (WooCommerce alternative): products, cart, checkout, orders, coupons and shipping, on a new site or with your existing WooCommerce data.",
+      "author": "Witsberry Ltd",
+      "homepage": "https://github.com/mzrikaz/rp-shop",
+      "repo": "mzrikaz/rp-shop",
+      "download": "https://github.com/mzrikaz/rp-shop/releases/download/v0.31.0/rp-shop.zip",
+      "sha256": "8c0c6c3bcc6629bc5f714471e8326f8d8ac7a98bc4585136df2efbb1e25fcfa0",
+      "size": 593248,
+      "key": "Z/vQ6dZTJz/mj8AE02NVoZcnah3WQZrTlX4w85/xjRA=",
+      "runtime": "js",
+      "permissions": [
+        "content:read",
+        "content:write",
+        "options",
+        "tables",
+        "mail",
+        "admin",
+        "users"
+      ],
+      "requires": [],
+      "requires_rustpress": "0.1.39",
+      "license": "RP Shop",
+      "tags": [],
+      "trust": "community",
+      "released": "2026-12-20T09:25:44Z",
+      "screenshot": "assets/74a84118c1717ae70e6e48adff86ccbb901e81adcd12d4a5384a4d4ccea69d31.webp",
+      "screenshot_sha256": "74a84118c1717ae70e6e48adff86ccbb901e81adcd12d4a5384a4d4ccea69d31",
+      "readme": "assets/fe33ab9d3a42e3c33568039a8bcd3c1297ba6482f3c9c25be374b9cf438f334a.md",
+      "readme_sha256": "fe33ab9d3a42e3c33568039a8bcd3c1297ba6482f3c9c25be374b9cf438f334a",
+      "icon": "assets/423ad3dd87cff2c91dd0d4b09e2fa9cddb345407ff30ace12796503c7ac5b9a2.webp",
+      "icon_sha256": "423ad3dd87cff2c91dd0d4b09e2fa9cddb345407ff30ace12796503c7ac5b9a2",
+      "gallery": [
+        {
+          "file": "screenshot.webp",
+          "path": "assets/74a84118c1717ae70e6e48adff86ccbb901e81adcd12d4a5384a4d4ccea69d31.webp"
+        },
+        {
+          "file": "screenshots/2.webp",
+          "path": "assets/537e21f040c24aaf6a50e65a92871241edebdabd0ed055897eddedbf288a50de.webp"
+        },
+        {
+          "file": "screenshots/3.webp",
+          "path": "assets/bcf0d52f867221bf60093aa7e3cb15cac7621757b16f40e3d72397accccdb731.webp"
+        },
+        {
+          "file": "screenshots/4.webp",
+          "path": "assets/3ecd63a0a64a64b1084d8dd3e9af45bc73786cc0fbbe51a627a03bbf40a4979d.webp"
+        }
+      ],
+      "downloads": 41,
+      "downloads_history": [
+        19,
+        23,
+        35,
+        38,
+        38,
+        41,
+        41,
+        41,
+        41
+      ],
+      "downloads_day": "2026-12-26",
+      "built_with": "0.1.40",
+      "withdrawn": "",
+      "withdrawn_note": ""
+    },
+    {
+      "type": "plugin",
+      "slug": "rpshop-cart-recovery",
+      "name": "RP Shop Cart Recovery",
+      "version": "0.1.5",
+      "description": "A RustPress plugin for abandoned cart emails: reminds RP Shop shoppers who start checkout but don't pay, with a link that restores their order.",
+      "author": "Witsberry Ltd",
+      "homepage": "https://github.com/mzrikaz/rpshop-cart-recovery",
+      "repo": "mzrikaz/rpshop-cart-recovery",
+      "download": "https://github.com/mzrikaz/rpshop-cart-recovery/releases/download/v0.1.5/rpshop-cart-recovery.zip",
+      "sha256": "112205c8acf8265f31d838f9a1a29b3daf29de1f7611d3066d4097018ad5cf8b",
+      "size": 96097,
+      "key": "Z/vQ6dZTJz/mj8AE02NVoZcnah3WQZrTlX4w85/xjRA=",
+      "runtime": "js",
+      "permissions": [
+        "content:read",
+        "tables",
+        "mail"
+      ],
+      "requires": [
+        "rp-shop (>=0.10.0)"
+      ],
+      "requires_rustpress": "",
+      "license": "MIT License",
+      "tags": [],
+      "trust": "community",
+      "released": "2026-12-18T10:09:30Z",
+      "screenshot": "assets/ccca0d389007d1ac4ad87dc1589f0e65625ae7a50025385ebf95eed4a50bd997.webp",
+      "screenshot_sha256": "ccca0d389007d1ac4ad87dc1589f0e65625ae7a50025385ebf95eed4a50bd997",
+      "readme": "assets/6377b2bc9e190ac773e8faed5c80714670b684f73a1fb3aeb092d89b2f9f4428.md",
+      "readme_sha256": "6377b2bc9e190ac773e8faed5c80714670b684f73a1fb3aeb092d89b2f9f4428",
+      "icon": "assets/4cddcc67b32423a006bad9797820a39db97f60fd23c43d74a9b9daf200f320d0.webp",
+      "icon_sha256": "4cddcc67b32423a006bad9797820a39db97f60fd23c43d74a9b9daf200f320d0",
+      "gallery": [
+        {
+          "file": "screenshot.webp",
+          "path": "assets/ccca0d389007d1ac4ad87dc1589f0e65625ae7a50025385ebf95eed4a50bd997.webp"
+        }
+      ],
+      "downloads": 16,
+      "downloads_history": [
+        10,
+        11,
+        13,
+        15,
+        15,
+        16,
+        16,
+        16,
+        16
+      ],
+      "downloads_day": "2026-12-26",
+      "built_with": "0.1.40",
+      "withdrawn": "",
+      "withdrawn_note": ""
+    },
+    {
+      "type": "plugin",
+      "slug": "rpshop-payhere",
+      "name": "RP Shop PayHere",
+      "version": "0.4.6",
+      "description": "A RustPress plugin for PayHere payments in Sri Lanka: card and mobile wallet checkout for RP Shop stores, using your existing PayHere merchant account.",
+      "author": "Witsberry Ltd",
+      "homepage": "https://github.com/mzrikaz/rpshop-payhere",
+      "repo": "mzrikaz/rpshop-payhere",
+      "download": "https://github.com/mzrikaz/rpshop-payhere/releases/download/v0.4.6/rpshop-payhere.zip",
+      "sha256": "edba1248b988a59ec19d1315a9e72873b269035fdd9c37bd1329e8d89de3e8c0",
+      "size": 83412,
+      "key": "Z/vQ6dZTJz/mj8AE02NVoZcnah3WQZrTlX4w85/xjRA=",
+      "runtime": "js",
+      "permissions": [
+        "content:read",
+        "network"
+      ],
+      "requires": [
+        "rp-shop (>=0.31.0)"
+      ],
+      "requires_rustpress": "0.1.39",
+      "license": "MIT License",
+      "tags": [],
+      "trust": "community",
+      "released": "2026-12-20T09:26:05Z",
+      "screenshot": "assets/ccca0d389007d1ac4ad87dc1589f0e65625ae7a50025385ebf95eed4a50bd997.webp",
+      "screenshot_sha256": "ccca0d389007d1ac4ad87dc1589f0e65625ae7a50025385ebf95eed4a50bd997",
+      "readme": "assets/c055e44e6db7df1c6f81994ae5e2c2a32c63766db0e84ae40bf2bc9c99b54b98.md",
+      "readme_sha256": "c055e44e6db7df1c6f81994ae5e2c2a32c63766db0e84ae40bf2bc9c99b54b98",
+      "icon": "assets/61e31ffd0e3cccab6465eec6d493f96444b4f58b72de5f3a42d45c71f9eddf42.webp",
+      "icon_sha256": "61e31ffd0e3cccab6465eec6d493f96444b4f58b72de5f3a42d45c71f9eddf42",
+      "gallery": [
+        {
+          "file": "screenshot.webp",
+          "path": "assets/ccca0d389007d1ac4ad87dc1589f0e65625ae7a50025385ebf95eed4a50bd997.webp"
+        }
+      ],
+      "downloads": 33,
+      "downloads_history": [
+        15,
+        24,
+        27,
+        30,
+        30,
+        33,
+        33,
+        33,
+        33
+      ],
+      "downloads_day": "2026-12-26",
+      "built_with": "0.1.40",
+      "withdrawn": "",
+      "withdrawn_note": ""
+    },
+    {
+      "type": "plugin",
+      "slug": "rpshop-stripe",
+      "name": "RP Shop Stripe Gateway",
+      "version": "0.7.2",
+      "description": "A RustPress plugin for Stripe payments in RP Shop stores: cards, Apple Pay, Google Pay, Link and local payment methods. A drop-in replacement for WooCommerce Stripe Gateway.",
+      "author": "Witsberry Ltd",
+      "homepage": "https://github.com/mzrikaz/rpshop-stripe",
+      "repo": "mzrikaz/rpshop-stripe",
+      "download": "https://github.com/mzrikaz/rpshop-stripe/releases/download/v0.7.2/rpshop-stripe.zip",
+      "sha256": "01bec8a4aff4cee2931ab2ba261f972027ae4dcc702f332c1d3f9414d25e2980",
+      "size": 194794,
+      "key": "Z/vQ6dZTJz/mj8AE02NVoZcnah3WQZrTlX4w85/xjRA=",
+      "runtime": "js",
+      "permissions": [
+        "content:read",
+        "content:write",
+        "users",
+        "mail",
+        "network"
+      ],
+      "requires": [
+        "rp-shop (>=0.31.0)"
+      ],
+      "requires_rustpress": "0.1.39",
+      "license": "RP Shop Stripe Gateway, a RustPress plugin for Stripe paymen",
+      "tags": [],
+      "trust": "community",
+      "released": "2026-12-20T10:57:18Z",
+      "screenshot": "assets/479e5234f3caf79ce536618a28086c5d443c89b83598d223bb623f7f4bb2e82a.webp",
+      "screenshot_sha256": "479e5234f3caf79ce536618a28086c5d443c89b83598d223bb623f7f4bb2e82a",
+      "readme": "assets/12579516f6365e3c22f69399b168ece2f69376c73b6f84cae7bf687f7e36558e.md",
+      "readme_sha256": "12579516f6365e3c22f69399b168ece2f69376c73b6f84cae7bf687f7e36558e",
+      "icon": "assets/df9bc93d790ef11f6a7804d39ebc0981a17a28f5ed345916040e006523d1e8fe.webp",
+      "icon_sha256": "df9bc93d790ef11f6a7804d39ebc0981a17a28f5ed345916040e006523d1e8fe",
+      "gallery": [
+        {
+          "file": "screenshot.webp",
+          "path": "assets/479e5234f3caf79ce536618a28086c5d443c89b83598d223bb623f7f4bb2e82a.webp"
+        }
+      ],
+      "downloads": 14,
+      "downloads_history": [
+        0,
+        10,
+        13,
+        13,
+        14,
+        14,
+        14,
+        14
+      ],
+      "downloads_day": "2026-12-26",
+      "built_with": "0.1.40",
+      "withdrawn": "",
+      "withdrawn_note": ""
+    },
+    {
+      "type": "theme",
+      "slug": "brisk",
+      "name": "Brisk",
+      "version": "2.5.1",
+      "description": "An editorial RustPress theme for online shops running RP Shop: large product images, serif headings, a slide-out cart, distraction-free checkout, ready-made sections and a demo shop.",
+      "author": "Witsberry",
+      "homepage": "https://github.com/mzrikaz/brisk",
+      "repo": "mzrikaz/brisk",
+      "download": "https://github.com/mzrikaz/brisk/releases/download/v2.5.1/brisk.zip",
+      "sha256": "1bdc9a2d1d07715afa1e0cd9d853d43b922f420d67bf439a38d55dc103b2e07d",
+      "size": 4354386,
+      "key": "Z/vQ6dZTJz/mj8AE02NVoZcnah3WQZrTlX4w85/xjRA=",
+      "runtime": "",
+      "permissions": null,
+      "requires": [],
+      "requires_rustpress": "0.1.36",
+      "license": "Brisk, a RustPress theme for online stores",
+      "tags": [],
+      "trust": "community",
+      "released": "2026-12-20T09:26:17Z",
+      "screenshot": "assets/0ecb5065cac1575c244a531b51699ec7375dc2e23eed769d3561511dcf5c40fd.webp",
+      "screenshot_sha256": "0ecb5065cac1575c244a531b51699ec7375dc2e23eed769d3561511dcf5c40fd",
+      "readme": "assets/2ac4007b08313ea428adc4db85dc2c553c0ba9f08107141bc3964bb61621a3e1.md",
+      "readme_sha256": "2ac4007b08313ea428adc4db85dc2c553c0ba9f08107141bc3964bb61621a3e1",
+      "icon": "assets/b6f492ef7524077f434f813909da2f229f8b5d860bed67358766ebf8bd9ff9bc.webp",
+      "icon_sha256": "b6f492ef7524077f434f813909da2f229f8b5d860bed67358766ebf8bd9ff9bc",
+      "gallery": [
+        {
+          "file": "screenshot.webp",
+          "path": "assets/0ecb5065cac1575c244a531b51699ec7375dc2e23eed769d3561511dcf5c40fd.webp"
+        },
+        {
+          "file": "screenshots/2.webp",
+          "path": "assets/4e45e53fa3b146e6a98d721c6ad06fb9ff4581d08437f7714e09893279953861.webp"
+        },
+        {
+          "file": "screenshots/3.webp",
+          "path": "assets/4a497594ec0d7b5274fd0fc2bd41bae9ad88dad545d525823eaf284aae21c5cc.webp"
+        },
+        {
+          "file": "screenshots/4.webp",
+          "path": "assets/90beb2be0a3259e9d67367dc303eafda708a657d951592e9d0e652866692ee32.webp"
+        }
+      ],
+      "downloads": 9,
+      "downloads_history": [
+        2,
+        5,
+        7,
+        7,
+        9,
+        9,
+        9,
+        9
+      ],
+      "downloads_day": "2026-12-26",
+      "built_with": "0.1.40",
+      "withdrawn": "",
+      "withdrawn_note": ""
+    },
+    {
+      "type": "theme",
+      "slug": "quire",
+      "name": "Quire",
+      "version": "1.0.1",
+      "description": "A calm editorial RustPress theme for blogs and magazines, with instant page changes powered by Hotwired Turbo.",
+      "author": "Witsberry Ltd",
+      "homepage": "https://github.com/mzrikaz/quire",
+      "repo": "mzrikaz/quire",
+      "download": "https://github.com/mzrikaz/quire/releases/download/v1.0.1/quire.zip",
+      "sha256": "32eb832f36bfc154b7c3de2dfde094a875c85e97406a420eb6a8d4909d01b772",
+      "size": 408451,
+      "key": "Z/vQ6dZTJz/mj8AE02NVoZcnah3WQZrTlX4w85/xjRA=",
+      "runtime": "",
+      "permissions": null,
+      "requires": [],
+      "requires_rustpress": "0.1.36",
+      "license": "MIT License",
+      "tags": [],
+      "trust": "community",
+      "released": "2026-12-18T10:06:14Z",
+      "screenshot": "assets/74a5df83aeeb8428e2e4314ac6e9c78d32a2044e43bb06c53c6c33ea6a32f05d.webp",
+      "screenshot_sha256": "74a5df83aeeb8428e2e4314ac6e9c78d32a2044e43bb06c53c6c33ea6a32f05d",
+      "readme": "assets/8dc3de7f45c7d04d20c05e45dba4f2f645fa71e001930ebe62126e5fca0b4bf6.md",
+      "readme_sha256": "8dc3de7f45c7d04d20c05e45dba4f2f645fa71e001930ebe62126e5fca0b4bf6",
+      "icon": "assets/90f76e790142c28e252e792eaf1aeec7aa1c299cc5ad0e077011f9d9b9a43762.webp",
+      "icon_sha256": "90f76e790142c28e252e792eaf1aeec7aa1c299cc5ad0e077011f9d9b9a43762",
+      "gallery": [
+        {
+          "file": "screenshot.webp",
+          "path": "assets/74a5df83aeeb8428e2e4314ac6e9c78d32a2044e43bb06c53c6c33ea6a32f05d.webp"
+        },
+        {
+          "file": "screenshots/2.webp",
+          "path": "assets/6cf5849e237839fabc6230e138161c19f0e54793b4732115c799963a7bf85d60.webp"
+        },
+        {
+          "file": "screenshots/3.webp",
+          "path": "assets/1884cccf62854ef89455b4c601117ba0e6e2522bf65dd68644a98849758188ad.webp"
+        }
+      ],
+      "downloads": 10,
+      "downloads_history": [
+        4,
+        6,
+        8,
+        9,
+        9,
+        10,
+        10,
+        10,
+        10
+      ],
+      "downloads_day": "2026-12-26",
+      "built_with": "0.1.40",
+      "withdrawn": "",
+      "withdrawn_note": ""
+    }
+  ]
+}
